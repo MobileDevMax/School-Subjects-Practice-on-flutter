@@ -1,0 +1,117 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(SchoolSubjectsApp());
+
+class SchoolSubjectsApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'School Subjects Practice',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: SubjectsHomePage(),
+    );
+  }
+}
+
+class SubjectsHomePage extends StatelessWidget {
+  final List<Map<String, String>> subjects = [
+    {
+      'title': 'Mathematics',
+      'description': 'Practice problems on algebra, geometry, and calculus.',
+    },
+    {
+      'title': 'Physics',
+      'description': 'Review mechanics, thermodynamics, and optics questions.',
+    },
+    {
+      'title': 'Biology',
+      'description': 'Learn about cells, genetics, and human anatomy.',
+    },
+    {
+      'title': 'Chemistry',
+      'description': 'Practice chemical reactions, periodic table, and equations.',
+    },
+    {
+      'title': 'History',
+      'description': 'Review important historical events and figures.',
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Practice School Subjects'),
+      ),
+      body: ListView.builder(
+        itemCount: subjects.length,
+        itemBuilder: (context, index) {
+          final subject = subjects[index];
+          return Card(
+            margin: EdgeInsets.all(8.0),
+            child: ListTile(
+              title: Text(subject['title']!),
+              subtitle: Text(subject['description']!),
+              trailing: Icon(Icons.arrow_forward),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SubjectDetailPage(
+                      title: subject['title']!,
+                      description: subject['description']!,
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class SubjectDetailPage extends StatelessWidget {
+  final String title;
+  final String description;
+
+  SubjectDetailPage({required this.title, required this.description});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('$title Practice'),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Topics to Practice:',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 10),
+            Text(
+              description,
+              style: TextStyle(fontSize: 16),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Start practicing $title!')),
+                );
+              },
+              child: Text('Start Practice'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
